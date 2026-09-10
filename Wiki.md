@@ -108,3 +108,41 @@ while true do
   local imguiEv = imgui.getEvents(ev) -- Allows for window to be interactable and it makes events based on the global event
 end
 ```
+## Concepts
+There are different **concepts** in MC-IMGUI
+### Events
+So there are a list of events that you can use to make your application interactive
+To get events you do
+```lua
+-- Provide the default cc event table.
+local ev = {os.pullEvent()} -- when you wrap it into {} the return values make an array
+-- Get the imgui events from ev
+local imguiEv = imgui.getEvents(ev)
+```
+Now when you have imguiEv you need to loop it
+```lua
+for _, event in ipairs(imguiEv) do
+  -- Now do something with them
+end 
+```
+Now the structure of an event is:
+```lua
+{
+  type = "event_type";
+  frameLabel = "Label of the frame where event originates from";
+  id = "id of the element event originates from"
+  -- Event specified data
+}
+```
+### Elements
+So you need to something for user to see/interact with.
+Every element are stored in `imgui.objects`
+
+Adding an element to a frame
+```
+frame.insert(imgui.objects.label{
+  id = "labelid";
+  label = "Hello, World";
+  
+})
+```
